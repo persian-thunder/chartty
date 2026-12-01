@@ -1,19 +1,10 @@
 import math, sys, time, os, signal, types, subprocess
 import numpy as np
 from palette import color
+from shader_math import MATH
 
 # numpy drop-in
-_math_np = types.SimpleNamespace(
-    sin=np.sin,   cos=np.cos,   tan=np.tan,
-    asin=np.arcsin, acos=np.arccos, atan=np.arctan, atan2=np.arctan2,
-    sqrt=np.sqrt, exp=np.exp,
-    log=np.log,   log2=np.log2, log10=np.log10,
-    pow=np.power, fabs=np.fabs, abs=np.fabs,
-    floor=np.floor, ceil=np.ceil,
-    hypot=np.hypot, sinh=np.sinh, cosh=np.cosh, tanh=np.tanh,
-    fmod=np.fmod,
-    pi=np.pi, e=np.e, inf=np.inf,
-)
+_math_np = MATH
 
 _SRC       = os.path.dirname(os.path.abspath(__file__))
 _CONFIG    = os.path.join(_SRC, "..", "config")
