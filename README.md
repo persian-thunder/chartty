@@ -1,6 +1,6 @@
 # chartty (𖦹﹏𖦹;)
 
-Live-code ASCII renderer in your terminal. Trigonometry is your best friend (｡•̀ᴗ-)✧ 
+Live-code ASCII renderer in your terminal :0 Trigonometry is your best friend (｡•̀ᴗ-)✧ 
 
 ```
 v = math.sin(math.sqrt(cx*cx + cy*cy) / 2.0 - t * 3.0)
@@ -19,7 +19,7 @@ bash install/install.sh
 
 ## Usage ✎ᝰ.ᐟ⋆⑅˚₊
 
-`chartty` opens two panes: left is renderer, right is live-code-editor
+`chartty` opens two panes: left side is renderer, right side is live code editor
 
 Type trig functions to generate textures rendered with ASCII chars :3
 
@@ -57,7 +57,7 @@ chars kawaii    switch character set
 
 **Edit mode**
 
-`edit` opens a live-editor session over the current shader, type to mutate in real-time
+`edit` opens a live-editor session over the current shader.  Type to mutate animation in real-time
 
 - `^S` - save & exit
 - `^C` - cancel and revert to per-edit sahder
@@ -69,7 +69,7 @@ chars kawaii    switch character set
 
 ## Layout ⊟⊞
 
-`chartty` runs inside a tmux session with two panes, renderer + REPL
+`chartty` runs inside a tmux session with two panes, render view + REPL
 
 Type `layout` in the REPL to flip between:
 
