@@ -79,6 +79,7 @@ BOILERPLATE_BOT = """    c = v
 
 ###startup banner
 CHARTTY_BANNER = [
+     
     "₊ ⊙ ♡ ✧ ✦ ♥ ✦ ✧ ♡ ⊙ ₊ ⊙ ♡ ✧ ✦ ♥ ✦ ✧ ♡ ⊙ ₊ ⊙ ♡ ✧ ✦ ♥ ✦ ✧ ♡ ⊙",
     " ██████╗██╗  ██╗ █████╗ ██████╗ ████████╗████████╗██╗   ██╗",
     "██╔════╝██║  ██║██╔══██╗██╔══██╗╚══██╔══╝╚══██╔══╝╚██╗ ██╔╝",
@@ -162,22 +163,13 @@ def write_shader():
         f.write(BOILERPLATE_TOP + body + BOILERPLATE_BOT)
 
 def try_compile(src=None):
-    import types
     if src is None:
         with open(SHADER) as f:
             src = f.read()
     try:
         import numpy as np
-        _math_np = types.SimpleNamespace(
-            sin=np.sin, cos=np.cos, tan=np.tan,
-            asin=np.arcsin, acos=np.arccos, atan=np.arctan, atan2=np.arctan2,
-            sqrt=np.sqrt, exp=np.exp, log=np.log, log2=np.log2, log10=np.log10,
-            pow=np.power, fabs=np.fabs, abs=np.fabs,
-            floor=np.floor, ceil=np.ceil,
-            hypot=np.hypot, sinh=np.sinh, cosh=np.cosh, tanh=np.tanh,
-            fmod=np.fmod, pi=np.pi, e=np.e, inf=np.inf,
-        )
-        ns = {"math": _math_np}
+        from shader_math import MATH
+        ns = {"math": MATH}
         exec(compile(src, SHADER, "exec"), ns)
         fn = ns["value"]
         X, Y = np.meshgrid(np.arange(80, dtype=float), np.arange(24, dtype=float))
