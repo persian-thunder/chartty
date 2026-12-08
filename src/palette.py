@@ -2,11 +2,19 @@ import math
 
 NAMES = [
     "rainbow", "fire", "plasma", "green", "gold", "mono",
-    "fiesta", "acid", "acid2", "toxic", "lava", "electricity",
+    "fiesta", "acid", "acid2", "toxic", "lava", "electricity", "xmas",
 ]
 
 # specific color palette defintion
 PALETTES = {
+    "xmas": [
+        (  0,   0,   0),   # 0.0  background
+        ( 90,  50,  20),   # 0.2  trunk brown
+        ( 10, 165,  45),   # 0.4  needles
+        (220,  20,  40),   # 0.6  garland red
+        (255, 225,  80),   # 0.8  ornament gold
+        (255, 255, 220),   # 1.0  star
+    ],
     "acid2": [
         (  0,   0,   0),
         (  7,  88,   0),
